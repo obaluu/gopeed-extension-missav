@@ -2,11 +2,11 @@
   "name": "missav",
   "author": "lead",
   "title": "Missav",
-  "description": "Download missav.ws videos (HLS) via Gopeed. Page fetch falls back to mirrors (missav.ai / thisav2.com), public proxy and Wayback archive, with soft-200/challenge-page detection; generic packed-JS decoder; CDN host fallback (c.surrit.com / mrstcdn.store mirror / nineyu / fourhoi) with variant picking by the Quality setting (best / lowest / 2160p-360p). You can also paste an .m3u8 / surrit.com URL directly to start the download without the page.",
+  "description": "Gopeed的missav视频下载插件",
   "version": "1.3.0",
-  "homepage": "https://missav.ws",
+  "homepage": "https://github.com/obaluu/gopeed-extension-missav",
   "repository": {
-    "url": "https://github.com/lead/gopeed-extension-missav"
+    "url": "https://github.com/obaluu/gopeed-extension-missav"
   },
   "scripts": [
     {
