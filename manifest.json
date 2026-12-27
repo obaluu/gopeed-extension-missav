@@ -1,0 +1,79 @@
+{
+  "name": "missav",
+  "author": "lead",
+  "title": "Missav",
+  "description": "Download missav.ws videos (HLS) via Gopeed. Page fetch falls back to mirrors (missav.ai / thisav2.com), public proxy and Wayback archive, with soft-200/challenge-page detection; generic packed-JS decoder; CDN host fallback (c.surrit.com / mrstcdn.store mirror / nineyu / fourhoi) with variant picking by the Quality setting (best / lowest / 2160p-360p). You can also paste an .m3u8 / surrit.com URL directly to start the download without the page.",
+  "version": "1.3.0",
+  "homepage": "https://missav.ws",
+  "repository": {
+    "url": "https://github.com/lead/gopeed-extension-missav"
+  },
+  "scripts": [
+    {
+      "event": "onResolve",
+      "match": {
+        "urls": [
+          "*://missav.ws/*",
+          "*://www.missav.ws/*"
+        ]
+      },
+      "entry": "index.js"
+    },
+    {
+      "event": "onResolve",
+      "match": {
+        "urls": [
+          "*://surrit.com/*",
+          "*://*.surrit.com/*",
+          "*://nineyu.com/*",
+          "*://*.nineyu.com/*",
+          "*://fourhoi.com/*",
+          "*://*.fourhoi.com/*",
+          "*://*.mrstcdn.store/*",
+          "*://*/*.m3u8*"
+        ]
+      },
+      "entry": "m3u8.js"
+    }
+  ],
+  "settings": [
+    {
+      "name": "ua",
+      "title": "User-Agent（用户代理）",
+      "description": "必须与复制 Cookie 的浏览器完全一致（cf_clearance 会绑定 User-Agent）。在浏览器 DevTools 控制台输入 navigator.userAgent 复制。",
+      "type": "string",
+      "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    },
+    {
+      "name": "cookie",
+      "title": "页面 Cookie（missav.ws，可选）",
+      "description": "仅在页面抓取返回 403 时需要。在浏览器里播放视频、通过人机验证后，打开 DevTools > Network，刷新页面，点击文档请求，复制完整的 Cookie 请求头粘贴到此。注意 cf_clearance 同时绑定浏览器出口 IP：Gopeed 必须与浏览器走相同的网络/代理。",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "name": "cdnCookie",
+      "title": "CDN Cookie（surrit.com，可选）",
+      "description": "通常留空即可（跨站请求头方案无需 Cookie）。仅当 HLS 下载失败并返回 403 时才设置：访问 https://surrit.com，通过 Cloudflare 后，从 DevTools Network 面板复制其 Cookie 请求头。missav.ws 的 Cookie 对 CDN 无效，两者请勿混用。",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "name": "quality",
+      "title": "质量（分辨率）",
+      "description": "当视频提供多种分辨率时，用于从主清单选择对应变体。默认「最高（best）」为最高码率；「最低（lowest）」为最小。若无精确匹配，则取不低于目标的最低画质（更高等效），其次取不高于目标的最高画质。",
+      "type": "string",
+      "value": "best",
+      "options": [
+        { "label": "最高（best）", "value": "best" },
+        { "label": "最低（lowest）", "value": "lowest" },
+        { "label": "2160p（4K）", "value": "2160p" },
+        { "label": "1440p（2K）", "value": "1440p" },
+        { "label": "1080p", "value": "1080p" },
+        { "label": "720p", "value": "720p" },
+        { "label": "480p", "value": "480p" },
+        { "label": "360p", "value": "360p" }
+      ]
+    }
+  ]
+}
