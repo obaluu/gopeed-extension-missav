@@ -35,7 +35,7 @@ var PAGE_FALLBACKS = [
 
 gopeed.events.onResolve(async function (ctx) {
   const ua = (gopeed.settings && gopeed.settings.ua) ||
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36";
   const cookie = (gopeed.settings && gopeed.settings.cookie) || "";
   // 页面 Cookie（可选）：用于通过 missav.ws 的 Cloudflare。
   // 注意 cf_clearance 绑定获取时的浏览器 User-Agent + IP + TLS 指纹，
@@ -66,8 +66,7 @@ gopeed.events.onResolve(async function (ctx) {
 
   const pageHeaders = {
     "User-Agent": ua,
-    "Referer": pageOrigin + "/",
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+    "Referer": pageOrigin + "/",    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
     "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
     "Connection": "keep-alive",
     "Upgrade-Insecure-Requests": "1",
